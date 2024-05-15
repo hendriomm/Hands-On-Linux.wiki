@@ -1,0 +1,1 @@
+Na tarefa ¨2 - Compilar e rodar o driver mínimo no notebook¨, pesquisei o comando necessario para obter o VENDOR_ID e PRODUCT_ID, a pesquisou possibilitou que eu lembrasse que o comando é ¨lsusb¨
