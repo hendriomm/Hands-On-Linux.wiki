@@ -24,5 +24,18 @@ Teste: retornar o nome e "DevTitans" quando se acessar os arquivos led e ldr, re
     }
 
     return strlen(buff);
-}`
+}
+`
+
+Então, abrir um novo bash com usuário root através do comando:
+
+`sudo bash`
+
+Então, tentar acessar o arquivo: 
+`cat /sys/kernel/smartlamp/led`
+e
+`cat /sys/kernel/smartlamp/ldr`
+
+Veja o resultado a seguir:
+
 ![sysfs-inicio](https://github.com/hendriomm/Hands-On-Linux/assets/12205638/4fbd5e89-17da-47ba-bfb8-1384f5fb0aac)
