@@ -3,7 +3,10 @@ Para configurar o arquivo sysfs.c e utilizar os arquivos ldr e led:
 Alterar a função attr_show
 
 Teste: retornar o nome e "DevTitans" quando se acessar os arquivos led e ldr, respectivamente.
-`static ssize_t attr_show(struct kobject *sys_obj, struct kobj_attribute *attr, char *buff) {
+`
+`
+`
+static ssize_t attr_show(struct kobject *sys_obj, struct kobj_attribute *attr, char *buff) {
     // value representa o valor do led ou ldr
     int value = -1;
     // attr_name representa o nome do arquivo que está sendo lido (ldr ou led)
@@ -25,6 +28,8 @@ Teste: retornar o nome e "DevTitans" quando se acessar os arquivos led e ldr, re
 
     return strlen(buff);
 }
+`
+`
 `
 
 Então, abrir um novo bash com usuário root através do comando:
