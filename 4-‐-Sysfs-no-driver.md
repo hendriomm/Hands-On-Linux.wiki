@@ -85,4 +85,6 @@ static ssize_t attr_store(struct kobject *sys_obj, struct kobj_attribute *attr, 
 
 Utilizando o terminal já aberto (em root), usando o comando ``echo 1 > /sys/kernel/smartlamp/led`` e ``echo 1 > /sys/kernel/smartlamp/ldr``, obtemos:
 
-![sysfs-store](https://github.com/hendriomm/Hands-On-Linux/assets/12205638/5f142892-f2b1-4704-b979-d314bbd14cc6)
+
+![sysfs-store](https://github.com/hendriomm/Hands-On-Linux/assets/12205638/432bb52f-35c5-4353-9392-8d427eb59833)
+
