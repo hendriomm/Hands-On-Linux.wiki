@@ -4,7 +4,7 @@ Alterar a função attr_show
 
 Teste: retornar o nome e "DevTitans" quando se acessar os arquivos led e ldr, respectivamente.
 
-```
+```c
 static ssize_t attr_show(struct kobject *sys_obj, struct kobj_attribute *attr, char *buff) {
     // value representa o valor do led ou ldr
     int value = -1;
