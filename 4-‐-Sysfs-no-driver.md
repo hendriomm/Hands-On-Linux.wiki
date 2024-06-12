@@ -50,7 +50,7 @@ Alterando a função attr_store:
 Alteramos a função de forma que ela ficou desse jeito: 
 
 
-```
+```c
 static ssize_t attr_store(struct kobject *sys_obj, struct kobj_attribute *attr, const char *buff, size_t count) {
     long ret, value;
     const char *attr_name = attr->attr.name;
