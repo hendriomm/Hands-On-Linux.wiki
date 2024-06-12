@@ -1,13 +1,21 @@
 Para rodar o driver de forma mais prática, implementamos um pequeno script que remove todos os drivers que o ESP32 normalmente usaria e instala o nosso driver.
 
 O script é este:
+
 `sudo rmmod serial`
+
 `sudo rmmod usbserial`
+
 `sudo rmmod sysfs`
+
 `sudo rmmod cp210x`
+
 `make`
+
 `sudo rmmod serial.ko`
+
 `sudo insmod serial.ko`
+
 `lsmod | grep serial`
 
 
