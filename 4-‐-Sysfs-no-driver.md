@@ -28,13 +28,15 @@ static ssize_t attr_show(struct kobject *sys_obj, struct kobj_attribute *attr, c
     return strlen(buff);
 }
 ```
+Utilizando nosso script, instalamos o driver rodando
+`./install_driver_serialw.sh sysfs`
 
 
-Então, abrir um novo bash com usuário root através do comando:
+Precisa-se, então, abrir um novo bash com usuário root através do comando:
 
 `sudo bash`
 
-Então, tentar acessar o arquivo: 
+Por fim, tentar acessar o arquivo: 
 `cat /sys/kernel/smartlamp/led`
 e
 `cat /sys/kernel/smartlamp/ldr`
@@ -42,3 +44,45 @@ e
 Veja o resultado a seguir:
 
 ![sysfs-inicio](https://github.com/hendriomm/Hands-On-Linux/assets/12205638/4fbd5e89-17da-47ba-bfb8-1384f5fb0aac)
+
+Alterando a função attr_store:
+
+Alteramos a função de forma que ela ficou desse jeito: 
+
+
+```
+static ssize_t attr_store(struct kobject *sys_obj, struct kobj_attribute *attr, const char *buff, size_t count) {
+    long ret, value;
+    const char *attr_name = attr->attr.name;
+    
+    if (strcmp(attr_name, "ldr") == 0) {
+    	printk(KERN_ALERT "Erro! Acesso ao arquivo não permitido\n");
+    	return -EACCES;
+    }
+
+    // Converte o valor recebido para long
+    ret = kstrtol(buff, 10, &value);
+    if (ret) {
+        printk(KERN_ALERT "SmartLamp: valor de %s invalido.\n", attr_name);
+        return -EACCES;
+    }
+
+    printk(KERN_INFO "SmartLamp: Setando %s para %ld ...\n", attr_name, value);
+
+    if (ret < 0) {
+        printk(KERN_ALERT "SmartLamp: erro ao setar o valor do %s.\n", attr_name);
+        return -EACCES;
+    }
+    
+    if (strcmp(attr_name, "led") == 0) {
+    	printk(KERN_ALERT "Valor atual do led: %ld\n", value);
+    	return strlen(buff);;
+    }
+
+    return strlen(buff);
+}
+```
+
+Utilizando o terminal já aberto (em root), usando o comando ``echo 1 > /sys/kernel/smartlamp/led`` e ``echo 1 > /sys/kernel/smartlamp/ldr``, obtemos:
+
+![sysfs-store](https://github.com/hendriomm/Hands-On-Linux/assets/12205638/5f142892-f2b1-4704-b979-d314bbd14cc6)
