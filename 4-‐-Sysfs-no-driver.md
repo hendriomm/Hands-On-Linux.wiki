@@ -90,3 +90,9 @@ Utilizando o terminal já aberto (em root), usando o comando ``echo 1 > /sys/ker
 
 ![sysfs-store](https://github.com/hendriomm/Hands-On-Linux/assets/12205638/38bc8fb0-5fcd-4946-af18-8950988997db)
 
+Descreva os atributos da struct kobj_attribute
+static struct kobj_attribute  led_attribute = __ATTR(led, S_IRUGO | S_IWUSR, attr_show, attr_store);
+
+As funções show e store são usadas para simular o acesso de leitura e es
+Liste os seus 4 atributos e explique as suas funções
+Enumere os alunos responsáveis por essa task
