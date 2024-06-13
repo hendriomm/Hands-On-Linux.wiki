@@ -30,7 +30,7 @@ static int usb_write_serial(char *cmd, int param) {
     .
     sprintf(usb_out_buffer, "%s %d\n", cmd, param);
     printk(KERN_INFO "SmartLamp: Enviando comando %s", usb_out_buffer);
-    ret = usb_bulk_msg(smartlamp_device, usb_sndbulkpipe(smartlamp_device, usb_out), usb_out_buffer,             strlen(usb_out_buffer), &actual_size, 1000*HZ);
+    ret = usb_bulk_msg(smartlamp_device, usb_sndbulkpipe(smartlamp_device, usb_out), usb_out_buffer, strlen(usb_out_buffer), &actual_size, 1000*HZ);
     if (ret) {
             printk(KERN_ERR "SmartLamp: Erro de codigo %d ao enviar comando!\n", ret);
             return -1;
