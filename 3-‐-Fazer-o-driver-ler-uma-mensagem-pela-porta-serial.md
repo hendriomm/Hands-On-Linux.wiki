@@ -43,7 +43,7 @@ Utilizamos `sprintf` para "colocar" nossa mensagem no buffer de saída. Incluind
 Depois, printamos o comando enviado para fins de debug. 
 E após isso, é enviada a mensagem. Com o seguinte resultado no esp:
 
-//Inserir imagem aqui
+<img src="https://i.ibb.co/1bCfygT/IMG-2385.jpg" width="400" >
 
 Não encontramos dificuldades em relacao ao que precisava ser feito nessa atividade, mas, como achávamos que nessa fase também precisava ler o resultado mandando pelo Esp, tivemos dificuldades em relacão à isso. Somente após esclarecimentos sobre a atividade, vimos que só precisávamos escrever nessa etapa!
 
